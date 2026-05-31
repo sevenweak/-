@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于vue3的可视化交通平台</title>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/tailwindcss.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-blue-500 p-4 text-white">
+        <div class="container mx-auto flex justify-between">
+            <h1 class="text-lg">基于vue3的可视化交通平台</h1>
+            <ul class="flex gap-4">
+                <li><a href="首页.html">首页</a></li>
+                <li><a href="交通流量监控.html">交通流量监控</a></li>
+                <li><a href="人流量监控.html">人流量监控</a></li>
+                <li><a href="时间段分析.html">时间段分析</a></li>
+                <li><a href="关于我们.html">关于我们</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="container mx-auto mt-8" style="min-height: 800px;">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-4 shadow rounded">
+                <h2 class="text-gray-800 text-xl mb-4">实时交通状况摘要</h2>
+                <img class="max-w-96" src="https://picsum.photos/seed/${Math.floor(Math.random() * 1000)}/400/300/?blur=2">
+            </div>
+            <div class="bg-white p-4 shadow rounded">
+                <h2 class="text-gray-800 text-xl mb-4">人流量高峰预警</h2>
+                <img class="max-w-96" src="https://picsum.photos/seed/${Math.floor(Math.random() * 1000)}/400/300/?blur=2">
+            </div>
+        </section>
+    </main>
+    <footer class="bg-gray-700 text-white p-4">
+        <div class="container mx-auto text-center">
+            版权所有 &copy; 基于vue3的可视化交通平台
+            <div>关注我们：<a href="#" class="text-blue-300">社交媒体链接</a></div>
+        </div>
+    </footer>
+    <script type="module">
+        import { faker } from 'https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/faker.js';
+        $(document).ready(function() {
+            // Generate fake data here if needed
+        });
+    </script>
+</body>
+</html>

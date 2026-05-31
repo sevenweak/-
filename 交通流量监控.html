@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于vue3的可视化交通平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/tailwindcss.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/chart.js"></script>
+    <script type="module">
+        import { faker } from 'https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/faker.js';
+        
+        window.addEventListener('load', async () => {
+            const labels = [];
+            const data = [];
+            for (let i = 0; i < 24; ++i) {
+                labels.push(i + ':00');
+                data.push(faker.datatype.number({ min: 20, max: 200 }));
+            }
+            
+            const ctx = document.getElementById('trafficChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '交通流量',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        data: data,
+                    }]
+                },
+                options: {
+                    responsive: false,
+                    maintainAspectRatio: false
+                }
+            });
+        });
+    </script>
+</head>
+<body class="font-sans" style="font-family: 'Noto Sans SC', sans-serif !important;">
+    <nav class="bg-blue-500 text-white p-4 flex justify-between">
+        <div>基于vue3的可视化交通平台</div>
+        <div>
+            <a href="首页.html" class="px-2">首页</a>
+            <a href="交通流量监控.html" class="px-2">交通流量监控</a>
+            <a href="人流量监控.html" class="px-2">人流量监控</a>
+            <a href="时间段分析.html" class="px-2">时间段分析</a>
+            <a href="关于我们.html" class="px-2">关于我们</a>
+        </div>
+    </nav>
+    <main class="min-h-screen bg-gray-100" style="min-height: 800px;">
+        <div class="flex flex-col items-center justify-center h-full">
+            <div class="text-lg text-black font-bold mb-4">实时交通流量监控</div>
+            <canvas id="trafficChart" width="600" height="600"></canvas>
+        </div>
+    </main>
+    <footer class="bg-green-500 text-white p-4 flex justify-center">
+        <div>&copy; 2023 基于vue3的可视化交通平台. 版权所有.</div>
+    </footer>
+</body>
+</html>

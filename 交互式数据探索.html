@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于vue3的可视化交通平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/tailwindcss.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/chart.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/faker.js" type="module"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+    <!-- Navigation -->
+    <header class="bg-blue-600 text-white">
+        <nav class="container mx-auto py-4 flex justify-between items-center">
+            <h1 class="text-xl">基于vue3的可视化交通平台</h1>
+            <div>
+                <a href="首页.html" class="mx-2">首页</a>
+                <a href="实时预警系统.html" class="mx-2">实时预警系统</a>
+                <a href="高峰时段预测.html" class="mx-2">高峰时段预测</a>
+                <a href="区域分析.html" class="mx-2">区域分析</a>
+                <a href="定制报告.html" class="mx-2">定制报告</a>
+                <a href="交互式数据探索.html" class="mx-2">交互式数据探索</a>
+                <a href="关于我们.html" class="mx-2">关于我们</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 flex flex-col items-center py-8 min-h-800" style="min-height: 800px;">
+        <h2 class="text-2xl text-center text-gray-800 mb-4">交互式数据探索</h2>
+        <div class="w-full max-w-4xl">
+            <canvas id="trafficDataChart" width="600" height="600"></canvas>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="container mx-auto py-4 text-center">
+            版权所有©2023 基于vue3的可视化交通平台
+        </div>
+    </footer>
+
+    <script type="module">
+        import { faker } from 'https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/faker.js';
+
+        $(document).ready(function() {
+            const ctx = document.getElementById('trafficDataChart').getContext('2d');
+            const trafficData = {
+                labels: Array.from({length: 5}, () => faker.date.weekday()),
+                datasets: [{
+                    label: '交通流量',
+                    data: Array.from({length: 5}, () => faker.datatype.number({min: 0, max: 1000})),
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                },
+                {
+                    label: '人流量',
+                    data: Array.from({length: 5}, () => faker.datatype.number({min: 0, max: 1000})),
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1,
+                }]
+            };
+            const myChart = new Chart(ctx, {
+                type: 'bar',
+                data: trafficData,
+                options: {
+                    responsive: false,
+                    maintainAspectRatio: false,
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于vue3的可视化交通平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/tailwindcss.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/chart.js"></script>
+</head>
+<body class="font-sans" style="font-family: 'Noto Sans SC', sans-serif !important;">
+
+<nav class="bg-blue-500 text-white p-4">
+    <div class="container mx-auto flex justify-between">
+        <a href="首页.html" class="mr-4">基于vue3的可视化交通平台</a>
+        <div>
+            <a href="首页.html" class="mr-4">首页</a>
+            <a href="实时预警系统.html" class="mr-4">实时预警系统</a>
+            <a href="高峰时段预测.html" class="mr-4">高峰时段预测</a>
+            <a href="区域分析.html" class="mr-4">区域分析</a>
+            <a href="定制报告.html" class="mr-4">定制报告</a>
+            <a href="关于我们.html" class="mr-4">关于我们</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container mx-auto flex justify-center items-center flex-col" style="min-height: 800px;">
+    <h1 class="text-xl text-gray-700 mb-4">高峰时段预测</h1>
+    <div style="width: 600px; height: 600px;">
+        <canvas id="trafficChart"></canvas>
+    </div>
+</main>
+
+<footer class="bg-gray-800 text-white text-center p-4">
+    ©2023 基于vue3的可视化交通平台.
+</footer>
+
+<script type="module">
+  import { faker } from 'https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/faker.js';
+
+  const labels = Array.from({length: 7}, () => faker.date.weekday());
+  const data = {
+    labels: labels,
+    datasets: [{
+      label: '交通流量',
+      backgroundColor: 'rgb(255, 99, 132)',
+      borderColor: 'rgb(255, 99, 132)',
+      data: labels.map(() => faker.datatype.number({min: 0, max: 1000})),
+    }, {
+      label: '人流量',
+      backgroundColor: 'rgb(54, 162, 235)',
+      borderColor: 'rgb(54, 162, 235)',
+      data: labels.map(() => faker.datatype.number({min: 0, max: 1000})),
+    }]
+  };
+
+  const config = {
+    type: 'line',
+    data: data,
+    options: {
+      responsive: false,
+      maintainAspectRatio: false,
+    }
+  };
+
+  const ctx = document.getElementById('trafficChart').getContext('2d');
+  new Chart(ctx, config);
+</script>
+
+</body>
+</html>

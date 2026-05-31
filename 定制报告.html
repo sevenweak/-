@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于vue3的可视化交通平台</title>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/tailwindcss.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-blue-500 text-white p-3">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="首页.html" class="font-bold">基于vue3的可视化交通平台</a>
+            <div>
+                <a href="首页.html" class="px-4">首页</a>
+                <a href="实时预警系统.html" class="px-4">实时预警系统</a>
+                <a href="高峰时段预测.html" class="px-4">高峰时段预测</a>
+                <a href="区域分析.html" class="px-4">区域分析</a>
+                <a href="定制报告.html" class="px-4">定制报告</a>
+                <a href="关于我们.html" class="px-4">关于我们</a>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="min-h-screen bg-gray-200" style="min-height: 800px;">
+        <div class="container mx-auto p-6">
+            <div class="bg-white p-6 rounded shadow">
+                <h1 class="text-xl font-semibold mb-4">定制报告</h1>
+                <form id="reportForm">
+                    <div class="mb-4">
+                        <label for="timeRange" class="block text-gray-700">时间段</label>
+                        <select id="timeRange" name="timeRange" class="border border-gray-300 p-2 w-full">
+                            <option value="">请选择时间段</option>
+                            <option value="morning">早高峰</option>
+                            <option value="evening">晚高峰</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="area" class="block text-gray-700">区域选择</label>
+                        <select id="area" name="area" class="border border-gray-300 p-2 w-full">
+                            <option value="">请选择区域</option>
+                            <option value="downtown">市中心</option>
+                            <option value="suburbs">郊区</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="analysisType" class="block text-gray-700">分析类型</label>
+                        <select id="analysisType" name="analysisType" class="border border-gray-300 p-2 w-full">
+                            <option value="">请选择分析类型</option>
+                            <option value="traffic">交通流量</option>
+                            <option value="people">人流量</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-700">提交请求</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-gray-600 text-white p-3">
+        <div class="container mx-auto text-center">
+            ©2023 基于vue3的可视化交通平台。版权所有。
+        </div>
+    </footer>
+</body>
+</html>

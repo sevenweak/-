@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于vue3的可视化交通平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/tailwindcss.js"></script>
+</head>
+<body style="font-family: 'Noto Sans SC', sans-serif !important;">
+    <nav class="bg-blue-500 p-4 text-white">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="首页.html" class="font-bold text-lg">基于vue3的可视化交通平台</a>
+            <div>
+                <a href="首页.html" class="ml-4 hover:text-gray-200">首页</a>
+                <a href="交通流量监控.html" class="ml-4 hover:text-gray-200">交通流量监控</a>
+                <a href="人流量监控.html" class="ml-4 hover:text-gray-200">人流量监控</a>
+                <a href="时间段分析.html" class="ml-4 hover:text-gray-200">时间段分析</a>
+                <a href="关于我们.html" class="ml-4 hover:text-gray-200">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <main style="min-height: 800px;" class="bg-gray-100 py-10">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="heatmapArea">
+                <!-- 人流量监控数据将通过jQuery插入 -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white p-4">
+        <div class="container mx-auto text-center">
+            版权所有 © 2023 基于vue3的可视化交通平台 | 关注我们: <a href="#" class="hover:text-gray-400">微博</a>, <a href="#" class="hover:text-gray-400">微信</a>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { faker } from 'https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/faker.js';
+
+        $(document).ready(function() {
+            for (let i = 0; i < 15; i++) {
+                const location = faker.address.streetAddress();
+                const peopleCount = faker.datatype.number({min: 100, max: 1000});
+                const cardHtml = `<div class="max-w-sm w-full bg-white shadow-md rounded-lg overflow-hidden">
+                                    <img class="w-full max-w-96" src="https://picsum.photos/seed/${Math.floor(Math.random() * 1000)}/400/300/?blur=2" alt="Heatmap Image">
+                                    <div class="p-4">
+                                        <h3 class="font-bold text-xl mb-2">地点：${location}</h3>
+                                        <p>当前人流量：${peopleCount}</p>
+                                    </div>
+                                  </div>`;
+
+                $('#heatmapArea').append(cardHtml);
+            }
+        });
+    </script>
+</body>
+</html>
